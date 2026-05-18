@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Sarkari Vacancy Hub - Latest Government Jobs, Results, Admit Cards{% endblock %}</title>
+<meta name="description" content="Sarkari Vacancy Hub - Latest Government Job Vacancies, Results, Admit Cards, Answer Keys, Syllabus and Admission updates across India.">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <h1 class="site-title">Sarkari Vacancy Hub</h1>
+    <p class="site-tag">www.sarkari-vacancy.example &mdash; Latest Government Jobs, Results, Admit Cards</p>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="container nav-inner">
+    <a href="{{ url_for('home') }}">Home</a><span>|</span>
+    <a href="{{ url_for('category', cat='latest_jobs') }}">Latest Jobs</a><span>|</span>
+    <a href="{{ url_for('category', cat='result') }}">Results</a><span>|</span>
+    <a href="{{ url_for('category', cat='admit_card') }}">Admit Card</a><span>|</span>
+    <a href="{{ url_for('category', cat='answer_key') }}">Answer Key</a><span>|</span>
+    <a href="{{ url_for('category', cat='syllabus') }}">Syllabus</a><span>|</span>
+    <a href="{{ url_for('category', cat='admission') }}">Admission</a>
+  </div>
+</nav>
+
+<main class="container main-wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Sarkari Vacancy Hub</strong> &mdash; Daily updates on government jobs across India.</p>
+    <p class="small">Disclaimer: This website is for informational purposes only. Please verify all details from the respective official websites before applying.</p>
+    <p class="small">&copy; {{ now.year }} Sarkari Vacancy Hub. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

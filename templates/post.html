@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ p.title }} - Sarkari Vacancy Hub{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>{{ CATEGORY_DICT.get(p.category, p.category).upper() }}</h2>
+</div>
+<article class="post-detail">
+  <h1>{{ p.title }}</h1>
+  <p class="meta">Posted: {{ p.created_at.strftime('%d %b %Y') }} &nbsp;|&nbsp; Category: {{ CATEGORY_DICT.get(p.category, p.category) }}</p>
+  {% if p.description %}<div class="desc">{{ p.description }}</div>{% endif %}
+  <p style="margin-top:20px"><a class="btn primary" href="{{ p.link }}" target="_blank" rel="noopener">Visit Official Website &raquo;</a></p>
+  <p style="margin-top:14px"><a href="{{ url_for('category', cat=p.category) }}">&laquo; Back to {{ CATEGORY_DICT.get(p.category) }}</a></p>
+</article>
+{% endblock %}

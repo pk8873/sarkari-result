@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="welcome-banner">
+  Welcome to Sarkari Vacancy Hub &mdash; Bookmark this page for daily updates on government jobs across India.
+</div>
+
+<div class="grid">
+  {% for key,label in CATEGORIES %}
+  <section class="cat-card">
+    <h2 class="cat-head">{{ label.upper() }}</h2>
+    <ul class="post-list">
+      {% for p in data[key] %}
+        <li>
+          <a href="{{ url_for('post_detail', pid=p.id) }}">{{ p.title }}</a>
+          {% if p.is_new %}<span class="new-badge">New</span>{% endif %}
+        </li>
+      {% else %}
+        <li class="muted">No entries yet</li>
+      {% endfor %}
+    </ul>
+    {% if data[key] %}
+    <a class="view-all" href="{{ url_for('category', cat=key) }}">View All {{ label }} &raquo;</a>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

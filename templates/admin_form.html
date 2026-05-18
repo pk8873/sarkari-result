@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-bar"><h2>{{ 'Edit' if p else 'Add' }} Vacancy</h2></div>
+<form method="post" class="admin-form">
+  <label>Title <span class="req">*</span><input name="title" required value="{{ p.title if p else '' }}"></label>
+  <label>Category
+    <select name="category">
+      {% for k,l in CATEGORIES %}
+        <option value="{{k}}" {% if p and p.category==k %}selected{% endif %}>{{l}}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Official Link (URL) <span class="req">*</span><input name="link" required value="{{ p.link if p else '' }}" placeholder="https://..."></label>
+  <label>Description (optional)<textarea name="description" rows="5">{{ p.description if p else '' }}</textarea></label>
+  <label>Priority (higher = top of list)<input type="number" name="priority" value="{{ p.priority if p else 0 }}"></label>
+  <label class="check"><input type="checkbox" name="is_active" {% if (p and p.is_active) or not p %}checked{% endif %}> Active (visible on site)</label>
+  <label class="check"><input type="checkbox" name="is_new" {% if (p and p.is_new) or not p %}checked{% endif %}> Show "New" badge</label>
+  <div class="form-actions">
+    <button class="btn primary" type="submit">Save</button>
+    <a class="btn" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
